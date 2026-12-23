@@ -1,0 +1,30 @@
+appId: cn.minikeil.f103
+productName: MiniKeil-F103
+copyright: Copyright © 2026 MiniKeil-F103
+directories:
+  output: dist
+# Use the Electron binary already installed in node_modules (avoids re-downloading).
+electronDist: node_modules/electron/dist
+files:
+  - out/**
+  - package.json
+  - node_modules/zod/**
+extraResources:
+  - from: .tools
+    to: .tools
+  - from: resources/templates
+    to: templates
+  - from: samples
+    to: samples
+win:
+  target:
+    - nsis
+  artifactName: MiniKeil-F103-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MiniKeil-F103
+  uninstallDisplayName: MiniKeil-F103
